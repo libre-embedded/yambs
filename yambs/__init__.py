@@ -1,7 +1,7 @@
 # =====================================
 # generator=datazen
 # version=3.2.4
-# hash=35aaa1e8cd58a580f07f22269027afca
+# hash=8fabc589b5a9248fde4c604632c60bf7
 # =====================================
 
 """
@@ -10,4 +10,4 @@ Useful defaults and other package metadata.
 
 DESCRIPTION = "Yet another meta build-system."
 PKG_NAME = "yambs"
-VERSION = "3.1.6"
+VERSION = "3.1.7"
