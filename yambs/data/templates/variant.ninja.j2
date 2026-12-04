@@ -3,9 +3,11 @@ variant = {{name}}
 c_standard = {{c_standard}}
 cxx_standard = {{cxx_standard}}
 
-cc = {{prefix}}{{cc}}{{suffix}}
-cxx = {{prefix}}{{cxx}}{{suffix}}
-ld = {{prefix}}{{ld}}{{suffix}}
+toolchain_prefix = {{prefix}}
+
+cc = ${toolchain_prefix}{{cc}}{{suffix}}
+cxx = ${toolchain_prefix}{{cxx}}{{suffix}}
+ld = ${toolchain_prefix}{{ld}}{{suffix}}
 {% if extra_cflags %}
 
 variant_cflags ={% for flag in extra_cflags %} {{flag}}{% endfor %}
