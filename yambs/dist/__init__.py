@@ -27,12 +27,17 @@ def make_archives(tmp: Path, config: CommonConfig) -> None:
 
     slug = str(config.project)
 
+    # All formats share the same staged files. List their archive paths once.
+    for item in sorted(tmp.joinpath(slug).rglob("*")):
+        if item.is_file():
+            print(f"Including '{item.relative_to(tmp).as_posix()}'.")
+
     for ext, kind in ARCHIVES:
         out = tmp.joinpath(f"{slug}.{ext}")
         out.unlink(missing_ok=True)
 
         with in_dir(tmp):
-            make_archive(slug, kind)
+            make_archive(slug, kind, base_dir=slug)
 
         assert out.is_file(), out
 
